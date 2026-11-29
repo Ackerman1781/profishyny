@@ -37,6 +37,19 @@ function fillTimes() {
 fillTimes();
 dateEl.addEventListener('change', fillTimes);
 
+// «Завтра, пн 30 листопада» — як людина пише дату
+function humanDate(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  const day = new Date(y, m - 1, d);
+  const now = new Date();
+  const diff = Math.round((day - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+  const wd = day.toLocaleDateString('uk-UA', { weekday: 'short' }).replace('.', '');
+  const dm = day.toLocaleDateString('uk-UA', { day: 'numeric', month: 'long' });
+  const rel = diff === 0 ? 'Сьогодні, ' : diff === 1 ? 'Завтра, ' : '';
+  const s = `${rel}${wd} ${dm}`;
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
 /* ---------- телефон: м'яка маска +380 ---------- */
 const phoneEl = $('#f-phone');
 phoneEl.addEventListener('input', () => {
@@ -74,14 +87,18 @@ form.addEventListener('submit', async (e) => {
     (okName ? phoneEl : $('#f-name')).focus();
     return;
   }
-  const [y, m, d] = data.get('date').split('-');
+  const size = data.get('size');
   const text = [
-    'Заявка на шиномонтаж (сайт ПрофіШини)',
-    `Ім'я: ${name}`,
-    `Телефон: ${phone}`,
-    `Послуга: ${data.get('service')}`,
-    `Коли: ${d}.${m}.${y} о ${data.get('time')}`,
-  ].join('\n');
+    'Добрий день! Хочу записатися на шиномонтаж 👇',
+    '',
+    `🔧 ${data.get('service')}`,
+    `📅 ${humanDate(data.get('date'))} о ${data.get('time')}`,
+    size && `🛞 Диски ${size}`,
+    `👤 ${name}`,
+    `📞 ${phone}`,
+    '',
+    '— заявка з сайту ПрофіШини',
+  ].filter((l) => l !== false && l !== null && l !== undefined).join('\n');
 
   // Офіційне посилання Telegram з чернеткою: https://core.telegram.org/api/links#public-username-links
   // Відкриває чат майстра (застосунок або веб) з уже вставленим текстом.

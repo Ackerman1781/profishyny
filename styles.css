@@ -109,6 +109,9 @@ select.input { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://ww
 .chip:active span { transform: scale(.96); }
 .chip input:checked + span { background: var(--yellow); color: var(--yellow-ink); border-color: var(--yellow); font-weight: 600; }
 .chip input:focus-visible + span { outline: 2px solid var(--yellow); outline-offset: 2px; }
+.chip-sm span { height: 34px; padding: 0 12px; font-size: 13px; }
+.chips-scroll { gap: 6px; }
+.opt { color: #6f6f6c; font-weight: 400; margin-left: 6px; }
 .tg-note { display: flex; gap: 8px; align-items: center; justify-content: center; color: var(--muted); font-size: 13px; text-align: center; }
 .tg-note svg { width: 16px; height: 16px; color: #29a9eb; flex: none; }
 
@@ -202,6 +205,9 @@ select.input { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://ww
   .form { order: 3; padding: 22px; border-radius: 24px; background: var(--card); backdrop-filter: none; }
   .facts { order: 4; margin-top: 4px; gap: 8px; }
   .facts li { font-size: 13px; padding: 8px 12px; }
+  .chips-scroll { flex-wrap: nowrap; overflow-x: auto; margin: 0 -22px; padding: 2px 22px; scrollbar-width: none; }
+  .chips-scroll::-webkit-scrollbar { display: none; }
+  .chips-scroll .chip { flex: none; }
   .block { padding-top: 80px; }
   .sec-head { flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 28px; }
   .services, .reviews, .contact { grid-template-columns: 1fr; }
