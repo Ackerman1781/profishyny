@@ -109,6 +109,10 @@ form.addEventListener('submit', async (e) => {
 });
 $$('.input', form).forEach((el) => el.addEventListener('input', () => el.closest('.field').classList.remove('invalid')));
 
+/* ---------- плашка демо ---------- */
+const demoBar = $('#demo-bar');
+$('.demo-close', demoBar).addEventListener('click', () => demoBar.classList.add('is-closed'));
+
 /* ---------- шапка, меню, активний пункт ---------- */
 const header = $('#header');
 const burger = $('.burger');
