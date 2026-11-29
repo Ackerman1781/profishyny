@@ -83,23 +83,12 @@ form.addEventListener('submit', async (e) => {
     `Коли: ${d}.${m}.${y} о ${data.get('time')}`,
   ].join('\n');
 
-  // 1) застосунок Telegram з готовим текстом
-  let left = false;
-  const onHide = () => { if (document.hidden) left = true; };
-  document.addEventListener('visibilitychange', onHide);
-  window.addEventListener('blur', onHide, { once: true });
-  location.href = `tg://msg?to=${TG_USER}&text=${encodeURIComponent(text)}`;
-
-  // 2) якщо застосунок не відкрився: копіюємо текст і відкриваємо веб-чат
-  setTimeout(async () => {
-    document.removeEventListener('visibilitychange', onHide);
-    if (left) return;
-    let copied = false;
-    try { await navigator.clipboard.writeText(text); copied = true; } catch {}
-    showToast(copied ? 'Текст заявки скопійовано. Вставте його в чат і натисніть «Надіслати».' : 'Відкриваємо чат з майстром…');
-    // через location, а не window.open: відкриття вікна після паузи браузер блокує як спливне
-    setTimeout(() => { location.href = `https://t.me/${TG_USER}`; }, copied ? 1200 : 300);
-  }, 1400);
+  // Офіційне посилання Telegram з чернеткою: https://core.telegram.org/api/links#public-username-links
+  // Відкриває чат майстра (застосунок або веб) з уже вставленим текстом.
+  // Про запас копіюємо текст у буфер, якщо стара версія Telegram чернетку не підставить.
+  try { await navigator.clipboard.writeText(text); } catch {}
+  showToast('Відкриваємо Telegram… Якщо тексту немає в полі, вставте його: він уже скопійований.');
+  setTimeout(() => { location.href = `https://t.me/${TG_USER}?text=${encodeURIComponent(text)}`; }, 400);
 });
 $$('.input', form).forEach((el) => el.addEventListener('input', () => el.closest('.field').classList.remove('invalid')));
 
